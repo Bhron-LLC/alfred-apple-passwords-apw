@@ -30,7 +30,7 @@ The workflow runs apw as a Homebrew background service (`brew services start apw
 The workflow checks the standard Homebrew binary paths on Apple Silicon and Intel. If your installation uses a different path, run `command -v apw` in Terminal and enter the result in **Configure Workflow → apw path**. You can change the keyword there too.
 
 ## Using Chrome while apw runs
-apw 1.1.1 runs a hidden copy of your browser. With Chrome, clicking Chrome’s Dock icon can then show Chrome as running without opening a window. A fix that runs the hidden copy separately is on the [`fix/coexist-with-regular-browser`](https://github.com/Bhron-LLC/apw/tree/fix/coexist-with-regular-browser) branch of Bhron-LLC/apw and isn't in a Homebrew release yet. Until it ships, `brew services stop apw` makes Chrome open normally again, and `pass` starts apw again the next time you connect.
+apw 1.1.1 runs a hidden copy of your browser. With Chrome, clicking Chrome’s Dock icon can then show Chrome as running without opening a window. A fix that runs the hidden copy separately is proposed in [bendews/apw#83](https://github.com/bendews/apw/pull/83) and isn't in a Homebrew release yet. Until it ships, `brew services stop apw` makes Chrome open normally again, and `pass` starts apw again the next time you connect.
 
 ## Privacy
 Passwords are never shown in Alfred's results. They are fetched only when you act on a result, put on the clipboard marked transient/concealed (Alfred's clipboard history skips them), and cleared after `clear_after` seconds unless you copied something else meanwhile. Only site names are remembered, for autocomplete (turn off in Configure Workflow).
