@@ -22,7 +22,7 @@ If Alfred shows **Connect to Apple Passwords** (for example after a restart), pr
 
 ## Setup
 1. In Terminal, run `brew install bhron-llc/tap/apw`. This is [apw](https://github.com/bendews/apw) with Bhron's browser fix (see below). If you already installed apw from `bendews/tap`, first run `brew services stop apw`, `brew uninstall apw` and `brew untap bendews/tap`.
-2. Import the `.alfredworkflow` file into Alfred.
+2. Download [Apple-Passwords.alfredworkflow](https://github.com/Bhron-LLC/alfred-apple-passwords-apw/releases/latest/download/Apple-Passwords.alfredworkflow) from the latest release and double-click it to import it into Alfred.
 3. In Alfred, type `pass` and a site you have saved, press ↩ on **Connect to Apple Passwords**, and enter the PIN.
 
 The workflow runs apw as a Homebrew background service (`brew services start apw`), so it keeps working after you close Terminal and starts again when you log in. If apw picks the wrong browser, run `brew services stop apw && apw start --browser chrome` in Terminal, press Control-C once it says the extension loaded, then search again.
