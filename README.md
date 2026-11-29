@@ -21,7 +21,7 @@ If Alfred shows **Connect to Apple Passwords** (for example after a restart), pr
 - A browser supported by [apw](https://github.com/bendews/apw), with Apple’s iCloud Passwords extension installed and enabled. Chrome is one option.
 
 ## Setup
-1. In Terminal, run `brew install bendews/tap/apw`.
+1. In Terminal, run `brew install bhron-llc/tap/apw`. This is [apw](https://github.com/bendews/apw) with Bhron's browser fix (see below). If you already installed apw from `bendews/tap`, first run `brew services stop apw`, `brew uninstall apw` and `brew untap bendews/tap`.
 2. Import the `.alfredworkflow` file into Alfred.
 3. In Alfred, type `pass` and a site you have saved, press ↩ on **Connect to Apple Passwords**, and enter the PIN.
 
@@ -30,7 +30,7 @@ The workflow runs apw as a Homebrew background service (`brew services start apw
 The workflow checks the standard Homebrew binary paths on Apple Silicon and Intel. If your installation uses a different path, run `command -v apw` in Terminal and enter the result in **Configure Workflow → apw path**. You can change the keyword there too.
 
 ## Using Chrome while apw runs
-apw 1.1.1 runs a hidden copy of your browser. With Chrome, clicking Chrome’s Dock icon can then show Chrome as running without opening a window. A fix that runs the hidden copy separately is proposed in [bendews/apw#83](https://github.com/bendews/apw/pull/83) and isn't in a Homebrew release yet. Until it ships, `brew services stop apw` makes Chrome open normally again, and `pass` starts apw again the next time you connect.
+apw runs a hidden copy of your browser. In the official apw 1.1.1, that hidden copy catches clicks on Chrome's Dock icon, so Chrome shows as running but no window opens. [Bhron's tap](https://github.com/Bhron-LLC/homebrew-tap) builds apw from [Bhron's fork](https://github.com/Bhron-LLC/apw), which runs the hidden copy separately so Chrome opens normally. The fix is proposed to the official apw in [bendews/apw#83](https://github.com/bendews/apw/pull/83); once it ships there, either tap works.
 
 ## Privacy
 Passwords are never shown in Alfred's results. They are fetched only when you act on a result, put on the clipboard marked transient/concealed (Alfred's clipboard history skips them), and cleared after `clear_after` seconds unless you copied something else meanwhile. Only site names are remembered, for autocomplete (turn off in Configure Workflow).
