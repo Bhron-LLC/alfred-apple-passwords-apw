@@ -36,4 +36,4 @@ apw runs a hidden copy of your browser. In the official apw 1.1.1, that hidden c
 Passwords are never shown in Alfred's results. They are fetched only when you act on a result, put on the clipboard marked transient/concealed (Alfred's clipboard history skips them), and cleared after `clear_after` seconds unless you copied something else meanwhile. Only site names are remembered, for autocomplete (turn off in Configure Workflow).
 
 ## Credits
-By Samir A Nader ([Bhron, LLC](https://github.com/Bhron-LLC)). Built with help from Claude and OpenAI Codex.
+By [Bhron](https://bhron.org/productivity/) ([Bhron-LLC on GitHub](https://github.com/Bhron-LLC)). Built with help from Claude and OpenAI Codex.
