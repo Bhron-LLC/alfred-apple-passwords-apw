@@ -35,5 +35,21 @@ apw runs a hidden copy of your browser. In the official apw 1.1.1, that hidden c
 ## Privacy
 Passwords are never shown in Alfred's results. They are fetched only when you act on a result, put on the clipboard marked transient/concealed (Alfred's clipboard history skips them), and cleared after `clear_after` seconds unless you copied something else meanwhile. Only site names are remembered, for autocomplete (turn off in Configure Workflow).
 
+## FAQ
+
+**How do I use Apple Passwords (iCloud Keychain) logins in Alfred?**
+Install apw (`brew install bhron-llc/tap/apw`) and this workflow, connect it to Apple Passwords once with a PIN, then type `pass` and a site in Alfred, such as `pass github`. Press ↩ to copy the password or ⌃↩ to paste it into the front app.
+
+**Can it copy 2FA verification codes from Apple Passwords?**
+Yes. When an account has a verification code, press ⌥↩ to copy the current code.
+
+**Why does Chrome stop opening from the Dock while apw runs?**
+apw runs its own hidden copy of Chrome, which can take over the Dock icon. Bhron's build of apw (`bhron-llc/tap/apw`) fixes that, so your regular browser keeps opening normally.
+
+**Is this like the 1Password or Bitwarden workflows for Alfred?**
+Yes, for people who keep their passwords in Apple's built-in Passwords app instead.
+
+More Mac tools from Bhron: [bhron.org/productivity](https://bhron.org/productivity/) · [all Bhron projects on GitHub](https://github.com/Bhron-LLC).
+
 ## Credits
 By [Bhron](https://bhron.org/productivity/) ([Bhron-LLC on GitHub](https://github.com/Bhron-LLC)). Built with help from Claude and OpenAI Codex.
