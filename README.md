@@ -21,7 +21,7 @@ If Alfred shows **Connect to Apple Passwords** (for example after a restart), pr
 - A browser supported by [apw](https://github.com/bendews/apw), with Apple’s iCloud Passwords extension installed and enabled. Chrome is one option.
 
 ## Setup
-1. In Terminal, run `brew install bhron-llc/tap/apw`. This is [apw](https://github.com/bendews/apw) with Bhron's browser fix (see below). If you already installed apw from `bendews/tap`, first run `brew services stop apw`, `brew uninstall apw` and `brew untap bendews/tap`.
+1. In Terminal, run `brew install bhron-llc/tap/apw`. This is [apw](https://github.com/bendews/apw) with Bhron's fixes (see below). If you already installed apw from `bendews/tap`, first run `brew services stop apw`, `brew uninstall apw` and `brew untap bendews/tap`. Already on Bhron's tap? Run `brew upgrade bhron-llc/tap/apw` for the latest fixes.
 2. Download [Apple-Passwords.alfredworkflow](https://github.com/Bhron-LLC/alfred-apple-passwords-apw/releases/latest/download/Apple-Passwords.alfredworkflow) from the latest release and double-click it to import it into Alfred.
 3. In Alfred, type `pass` and a site you have saved, press ↩ on **Connect to Apple Passwords**, then type the PIN macOS shows into Alfred and press ↩.
 
@@ -30,7 +30,7 @@ The workflow runs apw as a Homebrew background service (`brew services start apw
 The workflow checks the standard Homebrew binary paths on Apple Silicon and Intel. If your installation uses a different path, run `command -v apw` in Terminal and enter the result in **Configure Workflow → apw path**. You can change the keyword there too.
 
 ## Using Chrome while apw runs
-apw runs a hidden copy of your browser. In the official apw 1.1.1, that hidden copy catches clicks on Chrome's Dock icon, so Chrome shows as running but no window opens. [Bhron's tap](https://github.com/Bhron-LLC/homebrew-tap) builds apw from [Bhron's fork](https://github.com/Bhron-LLC/apw), which runs the hidden copy separately so Chrome opens normally. The fix is proposed to the official apw in [bendews/apw#83](https://github.com/bendews/apw/pull/83); once it ships there, either tap works.
+apw runs a hidden copy of your browser. In the official apw 1.1.1, that hidden copy catches clicks on Chrome's Dock icon, so Chrome shows as running but no window opens. [Bhron's tap](https://github.com/Bhron-LLC/homebrew-tap) builds apw from [Bhron's fork](https://github.com/Bhron-LLC/apw), which runs the hidden copy separately so Chrome opens normally. The same build also restarts apw by itself if its hidden browser quits, and gives you a new pairing PIN if you closed the last one. The fixes are proposed to the official apw in [bendews/apw#83](https://github.com/bendews/apw/pull/83), [#84](https://github.com/bendews/apw/pull/84) and [#85](https://github.com/bendews/apw/pull/85); once they ship there, either tap works.
 
 ## Privacy
 Passwords are never shown in Alfred's results. They are fetched only when you act on a result, put on the clipboard marked transient/concealed (Alfred's clipboard history skips them), and cleared after `clear_after` seconds unless you copied something else meanwhile. Only site names are remembered, for autocomplete (turn off in Configure Workflow).
